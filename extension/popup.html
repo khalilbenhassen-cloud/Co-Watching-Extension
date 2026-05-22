@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Watch Party</title>
+  <style>
+    body {
+      width: 250px;
+      font-family: 'Inter', sans-serif;
+      background-color: #1a1a1a;
+      color: white;
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      text-align: center;
+      color: #bb86fc;
+    }
+    p {
+      font-size: 12px;
+      text-align: center;
+      color: #aaa;
+      margin: 0;
+    }
+    button {
+      background-color: #bb86fc;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #9d5cfc;
+    }
+    #linkContainer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    input {
+      background: #333;
+      color: #fff;
+      border: 1px solid #555;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Watch Party</h2>
+  <p>Watch perfectly in sync.</p>
+  
+  <button id="btnCreate">Start a Party</button>
+  
+  <div id="linkContainer">
+    <input type="text" id="roomLink" readonly>
+    <button id="btnCopy">Copy Link</button>
+    <p id="msgSuccess" style="color: #4ade80; display: none;">Copied!</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Watch Party",
+  "version": "1.0",
+  "description": "Watch Netflix and YouTube in perfect sync with your friends, featuring an immersive transparent chat.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "*://*.netflix.com/*",
+    "*://*.youtube.com/*",
+    "http://localhost:3000/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Start a Watch Party"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.netflix.com/*", "*://*.youtube.com/*"],
+      "css": ["content.css"],
+      "js": ["socket.io.min.js", "content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
